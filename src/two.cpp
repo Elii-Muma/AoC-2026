@@ -1,50 +1,17 @@
+#include <algorithm>
+#include <cstddef>
 #include <cstdio>
 #include <fstream>
 #include <string>
 #include <unordered_map>
 #include <vector>
 
-/*
- * r - 1
- * o - 2
- * y - 3
- * g - 4
- * b - 5
- * v - 6
- * all = 6;
- *
- * obbvb
- * r->o = 1
- * o->b = 5-2 = 3
- * b->b = 6
- * b->v = 6-5 = 1
- * v->b = 5
- *
- * rules
- * - stepping forward
- * - stepping to same color
- * - stepping in rotation
- *
- * lower to higher
- *
- * higher to lower
- * (6 - curr) + next = 5
- * (6 - 5) + 4 = 5
- * (6 - 3) + 1 = 4
- *
- * if curr== next
- * dist = all;
- * else
- * dist = data[curr]
- * a letter has a number attached to it
- * a map maybe?
- * */
+int calcDistance(char a, char b);
+
+std::unordered_map<char, int> temp = {{'r', 1}, {'o', 2}, {'y', 3},
+                                      {'g', 4}, {'b', 5}, {'v', 6}};
 
 int main() {
-
-  std::vector<char>             data;
-  std::unordered_map<char, int> temp = {{'r', 1}, {'o', 2}, {'y', 3},
-                                        {'g', 4}, {'b', 5}, {'v', 6}};
 
   std::ifstream file("resources/two/data.txt");
   if (!file.is_open()) {
@@ -53,31 +20,59 @@ int main() {
   }
 
   std::string line;
-  data.push_back('r'); // starting from r
+  std::string dString;
+
   int distance = 0;
 
-  char a = 'r';
   while (std::getline(file, line)) {
-    for (int i = 0; i < line.length(); i++) {
+    line       = 'r' + line; // starting from red(r)
+    size_t len = line.length();
+    for (size_t i = 0; i < len - 1; i++) {
+      char a   = line[i];
+      int  max = 0;
+      int  index;
+      for (size_t j = i + 1; j < len; j++) {
+        char b = line[j];
+        // get the distance here
+        int curr = calcDistance(a, b);
 
-      char b    = line[i];
-      int  curr = temp[a];
-      int  next = temp[b];
-
-      int diff = next - curr;
-
-      if (diff == 0) {
-        diff = 6;
-      } else if (diff < 0) {
-        diff = ((6 - curr) + next);
+        if (curr > max) {
+          // keep track of the furthest distance
+          max   = curr;
+          index = j;
+        }
       }
 
-      distance += diff;
-      a = b;
+      std::string left  = line.substr(0, i + 1);
+      std::string right = line.substr(i == 0 ? 1 : i + 1);
+
+      int  newInd  = index - left.length();
+      char removed = right[newInd];
+      right.erase(newInd, 1);
+      right = removed + right;
+      line  = left + right;
+
+      distance += calcDistance(a, removed);
     }
   }
 
   printf("distance: %d\n", distance);
 
   return 0;
+}
+
+int calcDistance(char a, char b) {
+
+  int curr = temp[a];
+  int next = temp[b];
+
+  int distance = next - curr;
+
+  if (distance == 0) {
+    distance = 6;
+  } else if (distance < 0) {
+    distance = ((6 - curr) + next);
+  }
+
+  return distance;
 }
