@@ -1,10 +1,8 @@
 #include <algorithm>
 #include <cmath>
-#include <cstddef>
 #include <cstdio>
 #include <fstream>
 #include <string>
-#include <utility>
 #include <vector>
 
 // the data is a list of barcodes
@@ -65,24 +63,22 @@ int main() {
     return -1;
   }
 
-  std::string line;
-  int         total = 0;
-  while (std::getline(file, line)) {
-    // each line is a barcode
-    size_t len   = line.length();
-    int    min   = 1;
-    bool   found = false;
-    // split the string into chunks of min
-    while (!found) {
-      found = computeMinimum(line, min);
-      if (!found)
-        min++;
-    }
-
-    total += min;
+  std::string line = "";
+  std::string temp = "";
+  while (std::getline(file, temp)) {
+    line += temp;
   }
 
-  printf("total: %d\n", total);
+  int  min   = 1;
+  bool found = false;
+
+  while (!found) {
+    found = computeMinimum(line, min);
+    if (!found)
+      min++;
+  }
+
+  printf("total: %d\n", min);
 
   return 0;
 }
