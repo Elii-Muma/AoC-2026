@@ -1,5 +1,5 @@
 add_executable(advent
-    three.cpp
+    four.cpp
 )
 
 target_link_libraries(advent PRIVATE common bcrypt)

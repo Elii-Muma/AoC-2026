@@ -1,8 +1,8 @@
 [
 {
   "directory": "C:/Users/Owner/Documents/code/projeks_v1.1/advent-of-code/out/Debug",
-  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DSOURCE_RES_DIR=\\\"C:/Users/Owner/Documents/code/projeks_v1.1/advent-of-code/src/resources\\\" -IC:/Users/Owner/Documents/code/projeks_v1.1/advent-of-code/common -g -std=gnu++20 -o src\\CMakeFiles\\advent.dir\\three.cpp.obj -c C:\\Users\\Owner\\Documents\\code\\projeks_v1.1\\advent-of-code\\src\\three.cpp",
-  "file": "C:/Users/Owner/Documents/code/projeks_v1.1/advent-of-code/src/three.cpp",
-  "output": "C:/Users/Owner/Documents/code/projeks_v1.1/advent-of-code/out/Debug/src/CMakeFiles/advent.dir/three.cpp.obj"
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DSOURCE_RES_DIR=\\\"C:/Users/Owner/Documents/code/projeks_v1.1/advent-of-code/src/resources\\\" -IC:/Users/Owner/Documents/code/projeks_v1.1/advent-of-code/common -g -std=gnu++20 -o src\\CMakeFiles\\advent.dir\\four.cpp.obj -c C:\\Users\\Owner\\Documents\\code\\projeks_v1.1\\advent-of-code\\src\\four.cpp",
+  "file": "C:/Users/Owner/Documents/code/projeks_v1.1/advent-of-code/src/four.cpp",
+  "output": "C:/Users/Owner/Documents/code/projeks_v1.1/advent-of-code/out/Debug/src/CMakeFiles/advent.dir/four.cpp.obj"
 }
 ]

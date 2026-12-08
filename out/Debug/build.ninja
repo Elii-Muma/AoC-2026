@@ -78,10 +78,10 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 
 build cmake_object_order_depends_target_advent: phony || .
 
-build src/CMakeFiles/advent.dir/three.cpp.obj: CXX_COMPILER__advent_unscanned_Debug C$:/Users/Owner/Documents/code/projeks_v1.1/advent-of-code/src/three.cpp || cmake_object_order_depends_target_advent
+build src/CMakeFiles/advent.dir/four.cpp.obj: CXX_COMPILER__advent_unscanned_Debug C$:/Users/Owner/Documents/code/projeks_v1.1/advent-of-code/src/four.cpp || cmake_object_order_depends_target_advent
   CONFIG = Debug
   DEFINES = -DSOURCE_RES_DIR=\"C:/Users/Owner/Documents/code/projeks_v1.1/advent-of-code/src/resources\"
-  DEP_FILE = src\CMakeFiles\advent.dir\three.cpp.obj.d
+  DEP_FILE = src\CMakeFiles\advent.dir\four.cpp.obj.d
   FLAGS = -g -std=gnu++20
   INCLUDES = -IC:/Users/Owner/Documents/code/projeks_v1.1/advent-of-code/common
   OBJECT_DIR = src\CMakeFiles\advent.dir
@@ -95,7 +95,7 @@ build src/CMakeFiles/advent.dir/three.cpp.obj: CXX_COMPILER__advent_unscanned_De
 #############################################
 # Link the executable src\advent.exe
 
-build src/advent.exe: CXX_EXECUTABLE_LINKER__advent_Debug src/CMakeFiles/advent.dir/three.cpp.obj
+build src/advent.exe: CXX_EXECUTABLE_LINKER__advent_Debug src/CMakeFiles/advent.dir/four.cpp.obj
   CONFIG = Debug
   FLAGS = -g
   LINK_FLAGS = -static
